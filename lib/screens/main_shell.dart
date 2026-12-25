@@ -564,8 +564,8 @@ class _MainShellState extends ConsumerState<MainShell>
       icon: PhosphorIconsRegular.terminal,
       selectedIcon: PhosphorIconsFill.terminal,
     ),
-    ShellNavItem(
-      label: t.portForwarding.title,
+    const ShellNavItem(
+      label: 'Tunnels',
       icon: PhosphorIconsRegular.arrowsLeftRight,
       selectedIcon: PhosphorIconsFill.arrowsLeftRight,
     ),

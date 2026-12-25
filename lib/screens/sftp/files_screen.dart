@@ -62,7 +62,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
     final manager = ref.read(sshSessionManagerProvider);
     final service = SshService();
     try {
-      await service.connectSocket(
+      await service.connect(
         profile,
         onHostKeyPrompt: manager.hostKeyPrompt,
         onKeyboardInteractive: manager.keyboardInteractivePrompt,

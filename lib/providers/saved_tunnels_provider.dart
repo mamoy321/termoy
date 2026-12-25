@@ -238,7 +238,7 @@ class SavedTunnelsNotifier extends Notifier<SavedTunnelsState> {
 
     final service = SshService();
     try {
-      await service.connectSocket(
+      await service.connect(
         profile,
         onHostKeyPrompt: _manager.hostKeyPrompt,
         onKeyboardInteractive: _manager.keyboardInteractivePrompt,
