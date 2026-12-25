@@ -176,7 +176,7 @@ class PortForwardingScreen extends ConsumerWidget {
   ) {
     final anonymize = ref.read(anonymizeProvider);
     return showAppSheet<SshProfile>(
-      context,
+      context: context,
       builder: (context) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(AppTheme.space20),

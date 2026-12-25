@@ -123,7 +123,7 @@ class SavedTunnelsNotifier extends Notifier<SavedTunnelsState> {
       return;
     }
 
-    final profiles = ref.read(profilesProvider).value ?? const [];
+    final profiles = ref.read(profilesProvider).value ?? const <SshProfile>[];
     final profile =
         overrideProfile ??
         profiles.cast<SshProfile?>().firstWhere(
