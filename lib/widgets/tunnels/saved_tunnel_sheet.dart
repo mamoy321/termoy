@@ -12,11 +12,11 @@ import '../../providers/profiles_provider.dart';
 import '../../services/app/identity_anonymizer.dart';
 import '../../theme/theme.dart';
 import '../ui/app_card.dart';
-import '../ui/app_dropdown.dart';
 import '../ui/app_form_field.dart';
 import '../ui/app_sheet.dart';
 import '../ui/section_header.dart';
 import '../ui/segmented_switch.dart';
+import '../ui/settings_controls.dart';
 
 Future<SavedTunnelRule?> showSavedTunnelSheet(
   BuildContext context, {
@@ -150,26 +150,16 @@ class _SavedTunnelSheetState extends ConsumerState<_SavedTunnelSheet> {
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: AppTheme.space16),
-            SectionHeader('SSH Host'),
-            const SizedBox(height: AppTheme.space8),
-            AppDropdown<String?>(
+            SettingsDropdownField<String?>(
+              label: 'SSH Host',
               value: validProfileId,
-              items: [
-                const DropdownMenuItem<String?>(
-                  value: null,
-                  child: Text('Ask when starting'),
-                ),
+              labels: {
+                null: 'Ask when starting',
                 for (final p in profiles)
-                  DropdownMenuItem<String?>(
-                    value: p.id,
-                    child: Text(
-                      anonymize
-                          ? IdentityAnonymizer.anonymize(p.name)
-                          : '${p.name} (${p.host})',
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-              ],
+                  p.id: anonymize
+                      ? IdentityAnonymizer.anonymize(p.name)
+                      : '${p.name} (${p.host})',
+              },
               onChanged: (v) => setState(() => _profileId = v),
             ),
             const SizedBox(height: AppTheme.space16),
