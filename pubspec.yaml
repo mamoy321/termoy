@@ -174,9 +174,9 @@ flutter_launcher_icons:
   min_sdk_android: 21
 
 msix_config:
-  display_name: Termphin
-  publisher_display_name: Mikołaj Badyl
-  identity_name: Waydir.Termphin
+  display_name: Termoy
+  publisher_display_name: mamoy
+  identity_name: Mamoy.Termoy
   publisher: CN=F3F281BB-4487-4508-B587-C62F9B43A601
   logo_path: windows/packaging/app-icon-512.png
   capabilities: internetClient,privateNetworkClientServer
