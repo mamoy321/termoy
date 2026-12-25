@@ -72,15 +72,25 @@ jobs:
       - name: Build Windows
         run: flutter build windows --release
 
-      - name: Package Windows ZIP
+      - name: Package Windows ZIP & Installer
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
           Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "dist\Termoy-windows-x64.zip" -Force
+          choco install innosetup --no-progress -y
+          $versionLine = (Select-String -Path "pubspec.yaml" -Pattern "^version:\s*([0-9.]+)").Matches[0].Groups[1].Value
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$versionLine" "windows\packaging\termoy.iss"
 
-      - name: Upload Windows artifact
+      - name: Upload Windows Portable ZIP
         uses: actions/upload-artifact@v4
         with:
           name: Termoy-windows-x64
           path: dist/Termoy-windows-x64.zip
+          if-no-files-found: error
+
+      - name: Upload Windows Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Termoy-windows-setup
+          path: dist/Termoy-Setup.exe
           if-no-files-found: error
