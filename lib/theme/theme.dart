@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../services/settings/theme_settings.dart';
 import '../utils/platform_info.dart';
 import 'terminal_color_scheme.dart';
 import 'terminal_color_schemes.dart' as schemes;
@@ -200,6 +201,100 @@ class AppColors extends ThemeExtension<AppColors> {
     warningActive: Color(0xFF6E3C06),
     warningHighlight: Color(0xFFFBF2E2),
   );
+
+  /// Atlas-inspired dark and frosted-daylight palettes with selectable accent.
+  static AppColors forPalette(Brightness brightness, AppAccent accent) {
+    final isDark = brightness == Brightness.dark;
+    final isCoral = accent == AppAccent.coral;
+
+    final primary = isDark
+        ? (isCoral ? const Color(0xFFE05A3A) : const Color(0xFF4A9BF0))
+        : (isCoral ? const Color(0xFFC84326) : const Color(0xFF2563EB));
+    final primaryHover = isDark
+        ? (isCoral ? const Color(0xFFEC7A5E) : const Color(0xFF7FBCF8))
+        : (isCoral ? const Color(0xFFA8351C) : const Color(0xFF1D4ED8));
+    final primaryActive = isDark
+        ? (isCoral ? const Color(0xFFC44629) : const Color(0xFF2E86DE))
+        : (isCoral ? const Color(0xFF8C2A14) : const Color(0xFF1E40AF));
+    final primaryHighlight = isDark
+        ? (isCoral ? const Color(0xFF331914) : const Color(0xFF132B45))
+        : (isCoral ? const Color(0xFFFCE6E0) : const Color(0xFFDBEAFE));
+    final primaryMuted = isDark
+        ? (isCoral ? const Color(0xFF8E3B28) : const Color(0xFF2E6296))
+        : (isCoral ? const Color(0xFFF3A795) : const Color(0xFF93C5FD));
+
+    if (isDark) {
+      return AppColors(
+        brightness: Brightness.dark,
+        primary: primary,
+        primaryHover: primaryHover,
+        primaryActive: primaryActive,
+        primaryHighlight: primaryHighlight,
+        primaryMuted: primaryMuted,
+        backgroundPrimary: const Color(0xFF0C0E13),
+        surfaceCard: const Color(0xFF151821),
+        surfaceElevated: const Color(0xFF1B1F2A),
+        surfaceOffset: const Color(0xFF222735),
+        surfaceOffset2: const Color(0xFF292F40),
+        surfaceDynamic: const Color(0xFF343C50),
+        surfaceDivider: const Color(0xFF1F2430),
+        surfaceBorder: const Color(0xFF272D3B),
+        surfaceBorderStrong: const Color(0xFF363E52),
+        textPrimary: const Color(0xFFF1F4F9),
+        textSecondary: const Color(0xFFB4BCC9),
+        textTertiary: const Color(0xFF8B95A7),
+        textInverse: const Color(0xFF0C0E13),
+        onPrimary: const Color(0xFFFFFFFF),
+        success: const Color(0xFF5CCB93),
+        successHover: const Color(0xFF22C55E),
+        successActive: const Color(0xFF16A34A),
+        successHighlight: const Color(0xFF0D1F14),
+        error: const Color(0xFFF17A7A),
+        errorHover: const Color(0xFFEF4444),
+        errorActive: const Color(0xFFDC2626),
+        errorHighlight: const Color(0xFF1F0D0D),
+        warning: const Color(0xFFEBB55A),
+        warningHover: const Color(0xFFF59E0B),
+        warningActive: const Color(0xFFD97706),
+        warningHighlight: const Color(0xFF1E1808),
+      );
+    }
+
+    return AppColors(
+      brightness: Brightness.light,
+      primary: primary,
+      primaryHover: primaryHover,
+      primaryActive: primaryActive,
+      primaryHighlight: primaryHighlight,
+      primaryMuted: primaryMuted,
+      backgroundPrimary: const Color(0xFFEEF2F7),
+      surfaceCard: const Color(0xFFFFFFFF),
+      surfaceElevated: const Color(0xFFFFFFFF),
+      surfaceOffset: const Color(0xFFE7ECF3),
+      surfaceOffset2: const Color(0xFFDCE3ED),
+      surfaceDynamic: const Color(0xFFC5D0DE),
+      surfaceDivider: const Color(0xFFE5EAF1),
+      surfaceBorder: const Color(0xFFD9E0EA),
+      surfaceBorderStrong: const Color(0xFFC1CBD8),
+      textPrimary: const Color(0xFF111827),
+      textSecondary: const Color(0xFF475569),
+      textTertiary: const Color(0xFF64748B),
+      textInverse: const Color(0xFFF8FAFC),
+      onPrimary: const Color(0xFFFFFFFF),
+      success: const Color(0xFF15803D),
+      successHover: const Color(0xFF16A34A),
+      successActive: const Color(0xFF166534),
+      successHighlight: const Color(0xFFE8F6ED),
+      error: const Color(0xFFC92A2A),
+      errorHover: const Color(0xFFB01F1F),
+      errorActive: const Color(0xFF8F1A1A),
+      errorHighlight: const Color(0xFFFBEBEB),
+      warning: const Color(0xFFA75C0A),
+      warningHover: const Color(0xFF8A4B08),
+      warningActive: const Color(0xFF6E3C06),
+      warningHighlight: const Color(0xFFFBF2E2),
+    );
+  }
 
   /// The interface palette a terminal colour scheme implies, for the chrome
   /// wrapped around a session - tab strip, key toolbar, dock, sheets.

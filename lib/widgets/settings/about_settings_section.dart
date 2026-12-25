@@ -41,7 +41,7 @@ class AboutSettingsSection extends ConsumerWidget {
   void _showLicenses(BuildContext context) {
     showLicensePage(
       context: context,
-      applicationName: 'Termphin',
+      applicationName: 'Termoy',
       applicationVersion: version,
       applicationIcon: Padding(
         padding: const EdgeInsets.all(AppTheme.space8),
@@ -99,11 +99,21 @@ class AboutSettingsSection extends ConsumerWidget {
         AppCard.fields(
           children: [
             SettingsTile(
-              title: 'Termphin',
+              title: 'Termoy',
               subtitle: version == null
                   ? t.settings.aboutTagline
                   : t.settings.aboutVersion(version: version!),
               trailing: SettingsTileTrailing.none,
+            ),
+            const AppDivider(),
+            SettingsTile(
+              title: 'Based on Termphin',
+              subtitle: 'Open-source SSH client by Termphin (GPLv3)',
+              trailing: SettingsTileTrailing.external,
+              onTap: () => openExternalUrl(
+                context,
+                Uri.parse('https://github.com/Termphin/Termphin'),
+              ),
             ),
             if (agentVersion != null) ...[
               const AppDivider(),

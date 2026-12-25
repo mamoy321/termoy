@@ -1,9 +1,8 @@
-<h1 align="center">Termphin</h1>
+<h1 align="center">Termoy</h1>
 
 <p align="center">
-  <b>The terminal that never loses your session.</b><br>
-  An SSH client for your computer, tablet and phone. The shell runs on the<br>
-  server, so a dropped connection or a switch of device interrupts nothing.
+  <b>Personal SSH client, port forwarder, and SFTP file manager.</b><br>
+  Forked and customized from <a href="https://github.com/Termphin/Termphin">Termphin</a> under GPLv3.
 </p>
 
 <p align="center">

@@ -36,6 +36,7 @@ import '../widgets/terminal/terminal_scheme_theme.dart';
 import '../widgets/ui/app_badge.dart';
 import '../widgets/ui/app_sheet.dart';
 import '../widgets/ui/fade_over_color.dart';
+import '../widgets/ui/glass_surface.dart';
 import '../widgets/ui/large_title_scaffold.dart';
 import '../widgets/ui/section_navigator.dart';
 import '../widgets/window/app_menu.dart';
@@ -44,9 +45,11 @@ import 'home_screen.dart';
 import 'keys/key_manager_screen.dart';
 import 'search/global_search_launcher.dart';
 import 'settings/settings_screen.dart';
+import 'sftp/files_screen.dart';
 import 'snippets/snippets_screen.dart';
 import 'terminal/state/split_layout.dart';
 import 'terminal/terminal_screen.dart';
+import 'tunnels/port_forwarding_screen.dart';
 
 class MainShell extends ConsumerStatefulWidget {
   const MainShell({super.key});
@@ -77,17 +80,21 @@ class _MainShellState extends ConsumerState<MainShell>
 
   static const _screens = <Widget>[
     HomeScreen(),
+    PortForwardingScreen(),
+    FilesScreen(),
     SnippetsScreen(),
     KeyManagerScreen(),
     SettingsScreen(),
   ];
 
-  /// Screen views for the four destinations are reported from here rather
-  /// than from each screen's `initState`: all four are mounted at once behind
+  /// Screen views for the six destinations are reported from here rather
+  /// than from each screen's `initState`: all six are mounted at once behind
   /// [_AnimatedNavBody], so a per-screen hook would report every one of them
   /// on the first frame and never again.
   static const _screenNames = <AnalyticsScreen>[
     AnalyticsScreen.home,
+    AnalyticsScreen.portForwarding,
+    AnalyticsScreen.files,
     AnalyticsScreen.snippets,
     AnalyticsScreen.keyManager,
     AnalyticsScreen.settings,
@@ -556,6 +563,16 @@ class _MainShellState extends ConsumerState<MainShell>
       label: t.nav.home,
       icon: PhosphorIconsRegular.terminal,
       selectedIcon: PhosphorIconsFill.terminal,
+    ),
+    ShellNavItem(
+      label: t.portForwarding.title,
+      icon: PhosphorIconsRegular.arrowsLeftRight,
+      selectedIcon: PhosphorIconsFill.arrowsLeftRight,
+    ),
+    const ShellNavItem(
+      label: 'Files',
+      icon: PhosphorIconsRegular.folderOpen,
+      selectedIcon: PhosphorIconsFill.folderOpen,
     ),
     ShellNavItem(
       label: t.nav.snippets,
@@ -1283,11 +1300,10 @@ class _Sidebar extends StatelessWidget {
       duration: navRailMotion,
       curve: AppTheme.interactiveCurve,
       width: width,
-      decoration: BoxDecoration(
-        color: context.colors.backgroundPrimary,
+      child: GlassSurface(
+        opacity: context.colors.isDark ? 0.72 : 0.76,
         border: Border(right: BorderSide(color: context.colors.surfaceBorder)),
-      ),
-      child: ClipRect(
+        child: ClipRect(
         child: OverflowBox(
           alignment: Alignment.centerLeft,
           minWidth: width,
@@ -1379,6 +1395,7 @@ class _Sidebar extends StatelessWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }

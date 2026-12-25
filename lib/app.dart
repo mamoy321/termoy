@@ -89,12 +89,19 @@ class _AppRoot extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
+    final accent = ref.watch(themeAccentProvider);
     final wideLayout = isWideLayout(context);
     return MaterialApp(
-      title: 'Termphin',
+      title: 'Termoy',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.themeFor(AppColors.light, wideLayout: wideLayout),
-      darkTheme: AppTheme.themeFor(AppColors.dark, wideLayout: wideLayout),
+      theme: AppTheme.themeFor(
+        AppColors.forPalette(Brightness.light, accent),
+        wideLayout: wideLayout,
+      ),
+      darkTheme: AppTheme.themeFor(
+        AppColors.forPalette(Brightness.dark, accent),
+        wideLayout: wideLayout,
+      ),
       themeMode: themeMode.themeMode,
       navigatorKey: navigatorKey,
       navigatorObservers: [AppCommands.instance.modalObserver],

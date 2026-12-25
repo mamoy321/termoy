@@ -7,7 +7,7 @@
 
 int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
                       _In_ wchar_t *command_line, _In_ int show_command) {
-  HANDLE instance_mutex = ::CreateMutexW(nullptr, TRUE, L"Local\\dev.termphin.termphin");
+  HANDLE instance_mutex = ::CreateMutexW(nullptr, TRUE, L"Local\\dev.mamoy.termoy");
   if (instance_mutex != nullptr && ::GetLastError() == ERROR_ALREADY_EXISTS) {
     ::AllowSetForegroundWindow(ASFW_ANY);
     ::PostMessageW(HWND_BROADCAST, ShowExistingWindowMessage(), 0, 0);
@@ -35,7 +35,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
   Win32Window::Size size(1280, 720);
-  if (!window.Create(L"termphin", origin, size)) {
+  if (!window.Create(L"Termoy", origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);

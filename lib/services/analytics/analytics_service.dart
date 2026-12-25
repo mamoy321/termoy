@@ -161,6 +161,8 @@ String analyticsName(Enum value) => value.name.replaceAllMapped(
 /// so renaming a class does not silently split a funnel in two.
 enum AnalyticsScreen {
   home('home'),
+  portForwarding('port_forwarding'),
+  files('files'),
   snippets('snippets'),
   snippetRuns('snippet_runs'),
   keyManager('key_manager'),

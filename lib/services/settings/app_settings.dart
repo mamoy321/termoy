@@ -38,6 +38,8 @@ Future<void> loadAppSettings() async {
     actionDockSettings.load(),
     toolbarSettings.load(),
     themeModeSetting.load(),
+    themeAccentSetting.load(),
+    glassEffectSetting.load(),
     uploadDestinationSetting.load(),
     uploadAutoPasteSetting.load(),
     anonymizeSetting.load(),

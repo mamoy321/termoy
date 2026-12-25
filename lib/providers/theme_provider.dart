@@ -25,3 +25,37 @@ class ThemeModeNotifier extends Notifier<AppThemeMode> {
 final themeModeProvider = NotifierProvider<ThemeModeNotifier, AppThemeMode>(
   ThemeModeNotifier.new,
 );
+
+/// Selected accent colour (Coral or Cobalt).
+class ThemeAccentNotifier extends Notifier<AppAccent> {
+  @override
+  AppAccent build() {
+    void publish() => state = themeAccentSetting.value;
+    themeAccentSetting.addListener(publish);
+    ref.onDispose(() => themeAccentSetting.removeListener(publish));
+    return themeAccentSetting.value;
+  }
+
+  Future<void> setAccent(AppAccent accent) => themeAccentSetting.set(accent);
+}
+
+final themeAccentProvider = NotifierProvider<ThemeAccentNotifier, AppAccent>(
+  ThemeAccentNotifier.new,
+);
+
+/// Whether frosted glass blur is active on navigation and chrome surfaces.
+class GlassEffectNotifier extends Notifier<bool> {
+  @override
+  bool build() {
+    void publish() => state = glassEffectSetting.value;
+    glassEffectSetting.addListener(publish);
+    ref.onDispose(() => glassEffectSetting.removeListener(publish));
+    return glassEffectSetting.value;
+  }
+
+  Future<void> setEnabled(bool enabled) => glassEffectSetting.set(enabled);
+}
+
+final glassEffectProvider = NotifierProvider<GlassEffectNotifier, bool>(
+  GlassEffectNotifier.new,
+);
