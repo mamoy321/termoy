@@ -464,7 +464,6 @@ class SshService implements SessionTransport {
   /// and falls through to the next candidate the same way. iOS gates the LAN
   /// the same way but tells nobody, so the only place the guess can be made is
   /// after every address has timed out.
-  @visibleForTesting
   Future<void> connectSocket(
     SshProfile profile, {
     void Function(String message)? onConnectionLog,

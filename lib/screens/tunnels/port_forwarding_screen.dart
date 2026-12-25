@@ -67,7 +67,7 @@ class PortForwardingScreen extends ConsumerWidget {
               ),
             )
           else ...[
-            SectionHeader(
+            const SectionHeader(
               'Tunnels',
               hint:
                   'Double-click or double-tap a rule to toggle in background',

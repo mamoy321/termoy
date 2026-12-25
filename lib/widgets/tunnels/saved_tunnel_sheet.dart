@@ -6,7 +6,6 @@ import 'package:uuid/uuid.dart';
 import '../../i18n/strings.g.dart';
 import '../../models/port_forwarding_rule.dart';
 import '../../models/saved_tunnel_rule.dart';
-import '../../models/ssh_profile.dart';
 import '../../providers/anonymize_provider.dart';
 import '../../providers/profiles_provider.dart';
 import '../../services/app/identity_anonymizer.dart';

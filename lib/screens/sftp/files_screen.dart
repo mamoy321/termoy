@@ -330,7 +330,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
   Widget _buildMainPane(List<SshProfile> profiles) {
     final id = _selectedProfileId;
     if (id == null) {
-      return EmptyStatePanel(
+      return const EmptyStatePanel(
         icon: PhosphorIconsRegular.folderOpen,
         title: 'Select a host',
         subtitle:
