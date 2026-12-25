@@ -125,7 +125,7 @@ class _SavedTunnelSheetState extends ConsumerState<_SavedTunnelSheet> {
   Widget build(BuildContext context) {
     final t = Translations.of(context);
     final pf = t.portForwarding;
-    final profiles = ref.watch(profilesProvider).value ?? const <SshProfile>[];
+    final profiles = ref.watch(profilesProvider);
     final anonymize = ref.watch(anonymizeProvider);
 
     final validProfileId = profiles.any((p) => p.id == _profileId)
@@ -157,7 +157,7 @@ class _SavedTunnelSheetState extends ConsumerState<_SavedTunnelSheet> {
                 null: 'Ask when starting',
                 for (final p in profiles)
                   p.id: anonymize
-                      ? IdentityAnonymizer.anonymize(p.name)
+                      ? IdentityAnonymizer.name(p.id)
                       : '${p.name} (${p.host})',
               },
               onChanged: (v) => setState(() => _profileId = v),

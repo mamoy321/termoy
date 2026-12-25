@@ -109,7 +109,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final profiles = ref.watch(profilesProvider).value ?? const <SshProfile>[];
+    final profiles = ref.watch(profilesProvider);
     final anonymize = ref.watch(anonymizeProvider);
     final wide = isWideLayout(context);
 
@@ -156,7 +156,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
                       final session = _sessions[id]!;
                       final selected = id == _selectedProfileId;
                       final label = anonymize
-                          ? IdentityAnonymizer.anonymize(session.profile.name)
+                          ? IdentityAnonymizer.name(session.profile.id)
                           : session.profile.name;
                       return Center(
                         child: InkWell(
@@ -250,7 +250,7 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
       );
       if (profile != null) {
         final label = anonymize
-            ? IdentityAnonymizer.anonymize(profile.name)
+            ? IdentityAnonymizer.name(profile.id)
             : profile.name;
         return Scaffold(
           appBar: AppBar(
@@ -307,11 +307,11 @@ class _FilesScreenState extends ConsumerState<FilesScreen> {
                           : context.colors.textSecondary,
                     ),
                     title: Text(
-                      anonymize ? IdentityAnonymizer.anonymize(p.name) : p.name,
+                      anonymize ? IdentityAnonymizer.name(p.id) : p.name,
                     ),
                     subtitle: Text(
                       anonymize
-                          ? IdentityAnonymizer.anonymize(p.host)
+                          ? IdentityAnonymizer.host(p.id)
                           : '${p.username}@${p.host}:${p.port}',
                       style: context.colors.monoSmall,
                     ),
@@ -452,7 +452,7 @@ class _HostSidebar extends StatelessWidget {
                       Expanded(
                         child: Text(
                           anonymize
-                              ? IdentityAnonymizer.anonymize(p.name)
+                              ? IdentityAnonymizer.name(p.id)
                               : p.name,
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(

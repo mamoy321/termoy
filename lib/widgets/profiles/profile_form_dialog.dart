@@ -1193,6 +1193,7 @@ class _ProfileFormDialogState extends ConsumerState<ProfileFormDialog> {
       ],
     );
   }
+}
 
 /// Group of three tappable auth-method rows sharing one border. None of the
 /// rows paint their own full-bleed background, so no clipping is needed to

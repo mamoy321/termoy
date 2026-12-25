@@ -31,7 +31,7 @@ class PortForwardingScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = Translations.of(context);
     final tunnelState = ref.watch(savedTunnelsProvider);
-    final profiles = ref.watch(profilesProvider).value ?? const <SshProfile>[];
+    final profiles = ref.watch(profilesProvider);
     final anonymize = ref.watch(anonymizeProvider);
     final tunnels = tunnelState.tunnels;
 
@@ -196,12 +196,12 @@ class PortForwardingScreen extends ConsumerWidget {
                     ListTile(
                       title: Text(
                         anonymize
-                            ? IdentityAnonymizer.anonymize(p.name)
+                            ? IdentityAnonymizer.name(p.id)
                             : p.name,
                       ),
                       subtitle: Text(
                         anonymize
-                            ? IdentityAnonymizer.anonymize(p.host)
+                            ? IdentityAnonymizer.host(p.id)
                             : '${p.username}@${p.host}:${p.port}',
                         style: context.colors.monoSmall,
                       ),
@@ -252,7 +252,7 @@ class _TunnelRow extends StatelessWidget {
     final hostLabel = hostProfile == null
         ? 'No host'
         : (anonymize
-              ? IdentityAnonymizer.anonymize(hostProfile.name)
+              ? IdentityAnonymizer.name(hostProfile.id)
               : hostProfile.name);
 
     final rule = saved.rule;
