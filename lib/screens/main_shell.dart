@@ -495,7 +495,7 @@ class _MainShellState extends ConsumerState<MainShell>
     terminalOnScreen.value = _terminalVisible;
     final session = _terminalVisible ? _terminalSession : null;
     if (session == null) {
-      unawaited(DesktopWindow.instance.setTitle('Termphin'));
+      unawaited(DesktopWindow.instance.setTitle('Termoy'));
       return;
     }
     final name = ref.read(anonymizeProvider)
@@ -641,7 +641,7 @@ class _MainShellState extends ConsumerState<MainShell>
   /// or a settings row stays beside the sidebar. Keyed so a click on the
   /// section already selected can take it back to its root.
   final _sectionKeys = List.generate(
-    4,
+    _screens.length,
     (_) => GlobalKey<SectionNavigatorState>(),
   );
 

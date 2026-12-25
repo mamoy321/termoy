@@ -118,7 +118,7 @@
     "typePinHint": "Type your PIN"
   },
   "profiles": {
-    "title": "Termphin",
+    "title": "Termoy",
     "machines": "Machines",
     "keys": "Keys",
     "machinesHeading": "Your machines",
@@ -1597,7 +1597,7 @@
     "maximize": "Maximize",
     "restore": "Restore",
     "close": "Close",
-    "menuApp": "Termphin",
+    "menuApp": "Termoy",
     "menuView": "View",
     "menuHelp": "Help",
     "menuSession": "Session",
@@ -1615,7 +1615,7 @@
     "trayNoSessions": "No connected sessions",
     "trayNewSession": "New session",
     "trayTooltip(n: num)": {
-      "zero": "Termphin",
+      "zero": "Termoy",
       "one": "Termphin - {n} session connected",
       "other": "Termphin - {n} sessions connected"
     },

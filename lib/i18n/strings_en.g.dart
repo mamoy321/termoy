@@ -420,7 +420,7 @@ class Translations$profiles$en {
 	// Translations
 
 	/// en: 'Termphin'
-	String get title => 'Termphin';
+	String get title => 'Termoy';
 
 	/// en: 'Machines'
 	String get machines => 'Machines';
@@ -4470,7 +4470,7 @@ class Translations$window$en {
 	String get close => 'Close';
 
 	/// en: 'Termphin'
-	String get menuApp => 'Termphin';
+	String get menuApp => 'Termoy';
 
 	/// en: 'View'
 	String get menuView => 'View';
@@ -6131,7 +6131,7 @@ extension on Translations {
 			'lock.pinLengthHintDesktop' => '4 to 6 digits - type it, Enter to go on with fewer than 6',
 			'lock.pinNext' => 'Next',
 			'lock.typePinHint' => 'Type your PIN',
-			'profiles.title' => 'Termphin',
+			'profiles.title' => 'Termoy',
 			'profiles.machines' => 'Machines',
 			'profiles.keys' => 'Keys',
 			'profiles.machinesHeading' => 'Your machines',
@@ -7429,7 +7429,7 @@ extension on Translations {
 			'window.maximize' => 'Maximize',
 			'window.restore' => 'Restore',
 			'window.close' => 'Close',
-			'window.menuApp' => 'Termphin',
+			'window.menuApp' => 'Termoy',
 			'window.menuView' => 'View',
 			'window.menuHelp' => 'Help',
 			'window.menuSession' => 'Session',

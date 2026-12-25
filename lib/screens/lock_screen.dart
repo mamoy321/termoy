@@ -333,7 +333,7 @@ class _Header extends StatelessWidget {
         ),
         const SizedBox(height: AppTheme.space16),
         Text(
-          'Termphin',
+          'Termoy',
           style: Theme.of(context).textTheme.headlineSmall?.copyWith(
             color: colors.textPrimary,
             fontWeight: FontWeight.w700,
